@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maria Cars â€” Precision Detailing & Body Studio Â· Guindy, Chennai</title>
+<meta name="description" content="Ceramic coating, paint correction, full-body restoration and interior detailing in Guindy, Chennai. 15+ years of paintwork mastery. Call +91 99626 77030." />
+<meta property="og:title" content="Maria Cars â€” Precision Detailing Â· Guindy" />
+<meta property="og:description" content="Ceramic coating, paint correction and full-body restoration in Guindy, Chennai." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Montserrat,Arial' font-weight='900' font-size='34' fill='%23f0b429'%3EM%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          heading: ['Montserrat','ui-sans-serif','system-ui'],
+          sans:    ['Inter','ui-sans-serif','system-ui']
+        },
+        colors: {
+          bg:      '#0a0a0a',
+          fg:      '#f0f0ea',
+          card:    '#111111',
+          float:   '#181818',
+          line:    '#1e1e1e',
+          line2:   '#2a2a2a',
+          mute:    '#888888',
+          gold:    '#d4a017',
+          goldb:   '#f0b429',
+          goldd:   '#a87b0c'
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #0a0a0a; color: #f0f0ea; font-family: 'Inter',system-ui,sans-serif; line-height: 1.7; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: #d4a017; border-radius: 2px; }
+  .font-h { font-family: 'Montserrat',sans-serif; letter-spacing: -0.02em; }
+
+  /* Grid texture */
+  .g-tex {
+    background-color: #0a0a0a;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  /* Noise overlay */
+  .noise::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .4; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+  /* Hollow stroke text */
+  .stroke-gold {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(212,160,23,0.95);
+    text-stroke: 2px rgba(212,160,23,0.95);
+  }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(28px) } to { opacity:1; transform:none } }
+  @keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+  @keyframes shimmer { 0% { background-position: 200% center } 100% { background-position: -200% center } }
+  @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+  @keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(240,180,41,0.55) } 50% { box-shadow: 0 0 0 10px rgba(240,180,41,0) } }
+  .ease-spring { transition-timing-function: cubic-bezier(0.16,1,0.3,1) }
+
+  .au { opacity: 0; animation: fadeUp .9s cubic-bezier(0.16,1,0.3,1) forwards; }
+  .au1 { animation-delay: .05s } .au2 { animation-delay: .2s }
+  .au3 { animation-delay: .35s } .au4 { animation-delay: .5s }
+  .au5 { animation-delay: .65s }
+
+  .rv { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(0.16,1,0.3,1), transform .9s cubic-bezier(0.16,1,0.3,1); }
+  .rv.on { opacity: 1; transform: none; }
+  .rv.d1 { transition-delay: .1s } .rv.d2 { transition-delay: .2s } .rv.d3 { transition-delay: .3s } .rv.d4 { transition-delay: .4s }
+
+  .marquee { display: flex; gap: 4rem; animation: marquee 40s linear infinite; white-space: nowrap; }
+
+  /* Service card corner brackets */
+  .svc { position: relative; }
+  .svc::before, .svc::after {
+    content: ''; position: absolute; width: 16px; height: 16px; opacity: 0; transition: opacity .3s ease;
+  }
+  .svc::before { top: 12px; left: 12px; border-top: 2px solid #d4a017; border-left: 2px solid #d4a017; }
+  .svc::after  { bottom: 12px; right: 12px; border-bottom: 2px solid #d4a017; border-right: 2px solid #d4a017; }
+  .svc:hover::before, .svc:hover::after { opacity: 1; }
+
+  .flagship { border-left: 2px solid #d4a017 !important; position: relative; overflow: hidden; }
+  .flagship::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(212,160,23,0.06), transparent);
+    background-size: 400% auto;
+    animation: shimmer 4s linear infinite;
+    pointer-events: none;
+  }
+  .dot-pulse { animation: pulseDot 2.4s ease-in-out infinite; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(5, 200px);
+    gap: 4px;
+    grid-template-areas:
+      "a b c"
+      "a d c"
+      "e f g"
+      "h i g"
+      "h j j";
+  }
+  .gallery-grid > *:nth-child(1) { grid-area: a; }
+  .gallery-grid > *:nth-child(2) { grid-area: b; }
+  .gallery-grid > *:nth-child(3) { grid-area: c; }
+  .gallery-grid > *:nth-child(4) { grid-area: d; }
+  .gallery-grid > *:nth-child(5) { grid-area: e; }
+  .gallery-grid > *:nth-child(6) { grid-area: f; }
+  .gallery-grid > *:nth-child(7) { grid-area: g; }
+  .gallery-grid > *:nth-child(8) { grid-area: h; }
+  .gallery-grid > *:nth-child(9) { grid-area: i; }
+  .gallery-grid > *:nth-child(10){ grid-area: j; }
+  @media (max-width: 900px) {
+    .gallery-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: repeat(7,180px);
+      grid-template-areas: "a b" "a c" "d e" "f g" "f h" "i j" "i ."; }
+  }
+  @media (max-width: 640px) {
+    .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: none; }
+    .gallery-grid > * { grid-area: auto !important; height: 240px; }
+  }
+
+  .map-dark iframe { filter: invert(92%) hue-rotate(180deg) saturate(0.85); }
+
+  /* Gold accent line */
+  .acc-line {
+    background: linear-gradient(to bottom, transparent 0%, rgba(212,160,23,0.35) 40%, rgba(212,160,23,0.1) 70%, transparent 100%);
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Nav -->
+<header class="fixed top-0 inset-x-0 z-50 bg-bg/70 backdrop-blur border-b border-line">
+  <div class="max-w-[1200px] mx-auto px-8 max-[640px]:px-4 h-[72px] flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3">
+      <span class="grid place-items-center w-9 h-9 rounded-[3px] bg-gold text-bg font-h font-black text-lg">M</span>
+      <span class="font-h font-extrabold tracking-tight text-fg text-[1.05rem]">MARIA CARS<span class="text-gold">.</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-9 text-[0.82rem] font-h font-semibold tracking-[0.1em] uppercase text-mute">
+      <a href="#services" class="hover:text-fg transition">Services</a>
+      <a href="#why" class="hover:text-fg transition">Why us</a>
+      <a href="#gallery" class="hover:text-fg transition">Work</a>
+      <a href="#reviews" class="hover:text-fg transition">Reviews</a>
+      <a href="#visit" class="hover:text-fg transition">Visit</a>
+    </nav>
+    <a href="tel:+919962677030" class="inline-flex items-center gap-2 px-5 py-2.5 bg-gold hover:bg-goldb text-bg font-h font-bold tracking-[0.1em] uppercase text-[0.72rem] rounded-[3px] transition">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+      Call
+    </a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="relative min-h-screen flex items-center overflow-hidden bg-[#050505] noise">
+  <img src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=2000&q=80"
+       alt="" class="absolute inset-0 w-full h-full object-cover grayscale opacity-90" style="animation: fadeIn .8s ease both" />
+  <div class="absolute inset-0" style="animation: fadeIn .8s ease both;
+    background:
+      radial-gradient(ellipse 90% 70% at 80% 50%, rgba(212,160,23,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 5% 80%, rgba(212,160,23,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 50% at 50% 0%, rgba(255,255,255,0.02) 0%, transparent 50%),
+      rgba(8,8,8,0.85);">
+    <div class="absolute inset-0" style="background-image:
+      linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+      background-size: 60px 60px;"></div>
+    <div class="absolute top-0 right-[15%] w-px h-full acc-line" style="transform: rotate(-8deg) translateX(60px)"></div>
+  </div>
+  <!-- Speed lines -->
+  <div class="absolute inset-0 pointer-events-none z-[1] overflow-hidden">
+    <div class="absolute w-px right-[22%] top-[20%] h-[60%]" style="background: linear-gradient(to bottom, transparent, rgba(212,160,23,0.2), transparent); transform: rotate(-12deg)"></div>
+    <div class="absolute w-px right-[28%] top-[30%] h-[40%]" style="background: linear-gradient(to bottom, transparent, rgba(212,160,23,0.2), transparent); transform: rotate(-12deg)"></div>
+    <div class="absolute w-px right-[34%] top-[15%] h-[50%]" style="background: linear-gradient(to bottom, transparent, rgba(212,160,23,0.15), transparent); transform: rotate(-12deg)"></div>
+  </div>
+
+  <div class="relative z-[3] px-8 pb-20 max-w-[1200px] mx-auto w-full pt-[calc(72px+5rem)] max-[640px]:px-4 max-[640px]:pt-[calc(72px+3rem)] max-[640px]:pb-12">
+    <p class="au au1 inline-flex items-center flex-wrap gap-x-2 font-h text-[0.82rem] font-bold tracking-[0.15em] uppercase text-goldb mb-7 max-[640px]:text-[0.7rem] max-[640px]:mb-4" style="text-shadow:0 0 20px rgba(212,160,23,0.5),0 1px 4px rgba(0,0,0,0.8)">
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-goldb dot-pulse mr-2"></span>
+      Detailing Studio
+      <span class="text-goldb/40 mx-1">Â·</span>
+      Guindy, Chennai
+    </p>
+
+    <h1 class="au au2 font-h font-black tracking-[-0.04em] leading-[0.92] mb-8 text-[clamp(3.5rem,9vw,7.5rem)] max-[640px]:text-[clamp(2.4rem,11vw,3.2rem)] max-[640px]:mb-4">
+      <span class="block text-fg">PRECISION</span>
+      <span class="block stroke-gold">PAINTWORK.</span>
+    </h1>
+
+    <p class="au au3 max-w-[540px] text-[0.975rem] text-[#aaa] leading-[1.75] mb-10 max-[640px]:text-[0.9rem] max-[640px]:mb-7">
+      Guindy's neighbourhood detailing studio since 2010. Ceramic coatings, paint correction,
+      full-body restoration and interior renewals â€” done the way they do at the dealership, for a fraction of the price.
+    </p>
+
+    <div class="au au4 flex gap-3.5 flex-wrap max-[640px]:flex-col max-[640px]:gap-2.5 max-[640px]:w-full">
+      <a href="tel:+919962677030" class="inline-flex items-center gap-2 px-7 py-3.5 font-h text-[0.78rem] font-bold tracking-[0.1em] uppercase bg-gold text-bg rounded-[3px] hover:bg-goldb hover:-translate-y-0.5 transition-all duration-200 max-[640px]:w-full max-[640px]:justify-center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+        Book a Detail
+      </a>
+      <a href="#services" class="inline-flex items-center gap-2 px-7 py-3.5 font-h text-[0.78rem] font-bold tracking-[0.1em] uppercase bg-white/5 text-fg border border-fg/30 backdrop-blur rounded-[3px] hover:border-gold hover:text-gold hover:bg-gold/5 hover:-translate-y-0.5 transition-all duration-200 max-[640px]:w-full max-[640px]:justify-center">
+        View Services
+      </a>
+    </div>
+
+    <div class="au au5 mt-9 flex items-center gap-3 max-[640px]:mt-7">
+      <span class="block h-px w-9 bg-gradient-to-r from-gold to-transparent"></span>
+      <span class="font-h text-[0.88rem] font-extrabold tracking-[0.2em] uppercase text-goldb max-[640px]:text-[0.74rem]" style="text-shadow:0 0 14px rgba(212,160,23,0.9),0 0 28px rgba(212,160,23,0.55)">
+        Trusted Since 2010
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- Trust bar -->
+<div class="bg-card border-t border-b border-line overflow-hidden">
+  <div class="max-w-[1200px] mx-auto flex items-stretch flex-wrap">
+    <div class="flex-1 flex flex-col items-center justify-center py-6 px-4 gap-1 text-center border-r border-line">
+      <div class="font-h text-[1.1rem] font-extrabold text-goldb leading-none flex items-center gap-1">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 fill-goldb"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        4.8
+      </div>
+      <div class="font-h text-[0.6rem] font-semibold tracking-[0.14em] uppercase text-mute">Google Rating</div>
+    </div>
+    <div class="flex-1 flex flex-col items-center justify-center py-6 px-4 gap-1 text-center border-r border-line">
+      <div class="font-h text-[1.1rem] font-extrabold text-goldb leading-none">15 yrs</div>
+      <div class="font-h text-[0.6rem] font-semibold tracking-[0.14em] uppercase text-mute">In Guindy</div>
+    </div>
+    <div class="flex-1 flex flex-col items-center justify-center py-6 px-4 gap-1 text-center border-r border-line">
+      <div class="font-h text-[1.1rem] font-extrabold text-goldb leading-none">5,000+</div>
+      <div class="font-h text-[0.6rem] font-semibold tracking-[0.14em] uppercase text-mute">Cars Restored</div>
+    </div>
+    <div class="flex-1 flex flex-col items-center justify-center py-6 px-4 gap-1 text-center border-r border-line">
+      <div class="font-h text-[1.1rem] font-extrabold text-goldb leading-none">Multi-Brand</div>
+      <div class="font-h text-[0.6rem] font-semibold tracking-[0.14em] uppercase text-mute">Any Car</div>
+    </div>
+    <div class="flex-1 flex flex-col items-center justify-center py-6 px-4 gap-1 text-center">
+      <div class="font-h text-[1.1rem] font-extrabold text-goldb leading-none">Insurance</div>
+      <div class="font-h text-[0.6rem] font-semibold tracking-[0.14em] uppercase text-mute">Cashless</div>
+    </div>
+  </div>
+</div>
+
+<!-- About -->
+<section class="py-24 g-tex max-[640px]:py-14">
+  <div class="max-w-[1200px] mx-auto px-8 max-[640px]:px-4 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-5 rv">
+      <p class="font-h text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-gold mb-4">About the Studio</p>
+      <h2 class="font-h font-black tracking-[-0.03em] leading-[1.05] text-[clamp(2rem,4vw,3rem)] text-fg mb-6">
+        A small workshop on<br/>4th Street, Narasingapuram â€”<br/>doing <span class="text-goldb">obsessive</span> work.
+      </h2>
+      <p class="text-mute text-[0.95rem] leading-[1.85] mb-5">
+        Vinoth Kumar opened Maria Cars in 2010 with a single bay and a 30-year-old painter's eye for finish quality.
+        We've grown â€” but the brief hasn't. One car at a time, no shortcuts, photos at every stage.
+      </p>
+      <p class="text-mute text-[0.95rem] leading-[1.85]">
+        Whether it's a fresh ceramic coat on your new SUV or a from-scratch body rebuild on a 12-year-old daily driver,
+        you'll get the same answer when you ask "how long?" â€” <span class="text-fg">"until it's right."</span>
+      </p>
+      <div class="mt-9 grid grid-cols-3 gap-px bg-line border border-line">
+        <div class="bg-card p-5 text-center">
+          <p class="font-h text-2xl font-extrabold text-goldb">5â˜…</p>
+          <p class="font-h text-[0.62rem] tracking-[0.14em] uppercase text-mute mt-1">Sulekha verified</p>
+        </div>
+        <div class="bg-card p-5 text-center">
+          <p class="font-h text-2xl font-extrabold text-goldb">9-9</p>
+          <p class="font-h text-[0.62rem] tracking-[0.14em] uppercase text-mute mt-1">All 7 days</p>
+        </div>
+        <div class="bg-card p-5 text-center">
+          <p class="font-h text-2xl font-extrabold text-goldb">EMI</p>
+          <p class="font-h text-[0.62rem] tracking-[0.14em] uppercase text-mute mt-1">0% finance</p>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-7 rv d2 relative">
+      <div class="aspect-[4/3] overflow-hidden border border-line relative">
+        <img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&w=1400&q=80" alt="Paint correction in progress" class="w-full h-full object-cover" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-tr from-bg/70 via-transparent to-transparent"></div>
+        <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between">
+          <div class="bg-bg/80 backdrop-blur border border-gold/30 px-4 py-2.5">
+            <p class="font-h text-[0.62rem] tracking-[0.14em] uppercase text-gold">Currently working on</p>
+            <p class="font-h text-sm font-bold text-fg mt-0.5">Hyundai Verna Â· Full Paint Correction</p>
+          </div>
+        </div>
+      </div>
+      <div class="hidden md:block absolute -top-5 -right-5 bg-card border border-line2 px-4 py-3 max-w-[180px]">
+        <p class="font-h text-[0.6rem] tracking-[0.14em] uppercase text-mute">Bay 1 status</p>
+        <p class="font-h text-sm font-bold text-goldb mt-1">â— In booth â€” buffing</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="bg-bg border-t border-b border-line py-5 overflow-hidden">
+  <div class="marquee font-h font-extrabold text-[1.4rem] tracking-tight">
+    <span class="px-7 text-fg/80">CERAMIC COATING</span><span class="px-7 text-gold">/</span>
+    <span class="px-7 text-fg/80">PAINT CORRECTION</span><span class="px-7 text-gold">/</span>
+    <span class="px-7 text-fg/80">FULL BODY RESTORATION</span><span class="px-7 text-gold">/</span>
+    <span class="px-7 text-fg/80">INTERIOR DETAILING</span><span class="px-7 text-gold">/</span>
+    <span class="px-7 text-fg/80">DENT &amp; SCRATCH</span><span class="px-7 text-gold">/</span>
+    <span class="px-7 text-fg/80">VEHICLE WRAP</span><span class="px-7 text-gold">/</span>
+    <span class="px-7 text-fg/80">CERAMIC COATING</span><span class="px-7 text-gold">/</span>
+    <span class="px-7 text-fg/80">PAINT CORRECTION</span><span class="px-7 text-gold">/</span>
+    <span class="px-7 text-fg/80">FULL BODY RESTORATION</span><span class="px-7 text-gold">/</span>
+    <span class="px-7 text-fg/80">INTERIOR DETAILING</span><span class="px-7 text-gold">/</span>
+    <span class="px-7 text-fg/80">DENT &amp; SCRATCH</span><span class="px-7 text-gold">/</span>
+    <span class="px-7 text-fg/80">VEHICLE WRAP</span><span class="px-7 text-gold">/</span>
+  </div>
+</div>
+
+<!-- Services -->
+<section id="services" class="py-24 g-tex max-[640px]:py-14">
+  <div class="max-w-[1200px] mx-auto px-8 max-[640px]:px-4">
+    <div class="rv">
+      <p class="inline-block font-h text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-gold mb-4">Our Services</p>
+    </div>
+    <div class="rv d1">
+      <h2 class="font-h font-black tracking-[-0.03em] leading-[1.05] text-fg text-[clamp(2rem,4vw,3rem)] mb-4 max-[640px]:text-[clamp(1.6rem,7vw,2rem)]">What We Do Best</h2>
+    </div>
+    <div class="rv d2">
+      <p class="max-w-[540px] text-mute text-[0.925rem] leading-[1.8]">Every service is performed with dealership-grade products and protocols. We show you the panel, we show you the work, we show you the finish.</p>
+    </div>
+
+    <div class="grid grid-cols-3 mt-14 max-[900px]:grid-cols-2 max-[640px]:grid-cols-1">
+
+      <!-- 1 flagship -->
+      <a href="tel:+919962677030" class="svc flagship block h-full bg-card hover:bg-float p-9 transition-colors duration-300 border border-line -mt-px -ml-px max-[640px]:p-5">
+        <span class="inline-block font-h text-[0.58rem] font-bold tracking-[0.14em] uppercase text-bg bg-gold px-2.5 py-[3px] rounded-[2px] mb-5">Most Popular</span>
+        <div class="w-9 h-9 text-gold mb-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="font-h text-base font-extrabold tracking-tight text-fg mb-2">Ceramic Coating</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7] mb-4">9H nano-ceramic protection that locks in gloss, repels water and shrugs off swirls. 2â€“5 year warranty depending on package.</p>
+        <span class="inline-flex items-center gap-1 font-h text-[0.72rem] font-bold tracking-[0.08em] uppercase text-gold">From â‚¹14,999 â†’</span>
+      </a>
+
+      <!-- 2 -->
+      <a href="tel:+919962677030" class="svc block h-full bg-card hover:bg-float p-9 transition-colors duration-300 border border-line -mt-px -ml-px max-[640px]:p-5">
+        <div class="w-9 h-9 text-gold mb-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><path d="M3 12h18"/></svg>
+        </div>
+        <h3 class="font-h text-base font-extrabold tracking-tight text-fg mb-2">Paint Correction</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7] mb-4">Multi-stage machine polish that erases swirls, holograms and oxidation. We restore depth and clarity â€” not just shine.</p>
+        <span class="inline-flex items-center gap-1 font-h text-[0.72rem] font-bold tracking-[0.08em] uppercase text-gold">From â‚¹6,500 â†’</span>
+      </a>
+
+      <!-- 3 -->
+      <a href="tel:+919962677030" class="svc block h-full bg-card hover:bg-float p-9 transition-colors duration-300 border border-line -mt-px -ml-px max-[640px]:p-5">
+        <div class="w-9 h-9 text-gold mb-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M5 19v2M19 19v2M7 13h10"/></svg>
+        </div>
+        <h3 class="font-h text-base font-extrabold tracking-tight text-fg mb-2">Full Body Restoration</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7] mb-4">Old car looking tired? Dent correction, rust treatment, primer, 7-coat repaint and finish. Showroom-spec, in 6â€“10 days.</p>
+        <span class="inline-flex items-center gap-1 font-h text-[0.72rem] font-bold tracking-[0.08em] uppercase text-gold">â‚¹2,799 per panel â†’</span>
+      </a>
+
+      <!-- 4 -->
+      <a href="tel:+919962677030" class="svc block h-full bg-card hover:bg-float p-9 transition-colors duration-300 border border-line -mt-px -ml-px max-[640px]:p-5">
+        <div class="w-9 h-9 text-gold mb-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18M3 9a2 2 0 01-2-2V5a2 2 0 012-2h18a2 2 0 012 2v2a2 2 0 01-2 2M3 9v9a2 2 0 002 2h14a2 2 0 002-2V9"/><path d="M9 9v11M15 9v11"/></svg>
+        </div>
+        <h3 class="font-h text-base font-extrabold tracking-tight text-fg mb-2">Interior Deep Clean</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7] mb-4">Steam-extract upholstery wash, dashboard restoration, carpet shampoo, AC vent sanitization. Smells new for months.</p>
+        <span class="inline-flex items-center gap-1 font-h text-[0.72rem] font-bold tracking-[0.08em] uppercase text-gold">From â‚¹3,499 â†’</span>
+      </a>
+
+      <!-- 5 -->
+      <a href="tel:+919962677030" class="svc block h-full bg-card hover:bg-float p-9 transition-colors duration-300 border border-line -mt-px -ml-px max-[640px]:p-5">
+        <div class="w-9 h-9 text-gold mb-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l9-9 9 9"/><path d="M3 21V11l9-7 9 7v10"/></svg>
+        </div>
+        <h3 class="font-h text-base font-extrabold tracking-tight text-fg mb-2">Dent &amp; Scratch Repair</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7] mb-4">Paintless dent removal where possible, blended-panel touch-up where needed. Most jobs same-day.</p>
+        <span class="inline-flex items-center gap-1 font-h text-[0.72rem] font-bold tracking-[0.08em] uppercase text-gold">From â‚¹999 â†’</span>
+      </a>
+
+      <!-- 6 -->
+      <a href="tel:+919962677030" class="svc block h-full bg-card hover:bg-float p-9 transition-colors duration-300 border border-line -mt-px -ml-px max-[640px]:p-5">
+        <div class="w-9 h-9 text-gold mb-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v10c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 11c0 1.66 3.13 3 7 3s7-1.34 7-3"/></svg>
+        </div>
+        <h3 class="font-h text-base font-extrabold tracking-tight text-fg mb-2">Vehicle Wrap</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7] mb-4">Gloss, matte, satin and chrome wraps. Restyle without committing â€” and protect the original paint underneath.</p>
+        <span class="inline-flex items-center gap-1 font-h text-[0.72rem] font-bold tracking-[0.08em] uppercase text-gold">Full car from â‚¹39,999 â†’</span>
+      </a>
+
+      <!-- 7 -->
+      <a href="tel:+919962677030" class="svc block h-full bg-card hover:bg-float p-9 transition-colors duration-300 border border-line -mt-px -ml-px max-[640px]:p-5">
+        <div class="w-9 h-9 text-gold mb-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </div>
+        <h3 class="font-h text-base font-extrabold tracking-tight text-fg mb-2">Sun Film &amp; Tinting</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7] mb-4">3M / V-Kool heat-rejection films. RTO-compliant variants. Cooler cabin, blocked UV, protected interiors.</p>
+        <span class="inline-flex items-center gap-1 font-h text-[0.72rem] font-bold tracking-[0.08em] uppercase text-gold">From â‚¹3,999 â†’</span>
+      </a>
+
+      <!-- 8 -->
+      <a href="tel:+919962677030" class="svc block h-full bg-card hover:bg-float p-9 transition-colors duration-300 border border-line -mt-px -ml-px max-[640px]:p-5">
+        <div class="w-9 h-9 text-gold mb-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13V7a3 3 0 0 1 6 0v6"/><path d="M5 13h12l1 5H6l-1-5z"/><path d="M8 18v2M16 18v2"/></svg>
+        </div>
+        <h3 class="font-h text-base font-extrabold tracking-tight text-fg mb-2">Custom Seat Covers</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7] mb-4">Tailor-stitched leatherette and Nappa covers, cut to your model. Floor mats and roof linings to match.</p>
+        <span class="inline-flex items-center gap-1 font-h text-[0.72rem] font-bold tracking-[0.08em] uppercase text-gold">From â‚¹7,499 â†’</span>
+      </a>
+
+      <!-- 9 -->
+      <a href="tel:+919962677030" class="svc block h-full bg-card hover:bg-float p-9 transition-colors duration-300 border border-line -mt-px -ml-px max-[640px]:p-5">
+        <div class="w-9 h-9 text-gold mb-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+        </div>
+        <h3 class="font-h text-base font-extrabold tracking-tight text-fg mb-2">Premium Foam Wash</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7] mb-4">Snow-foam pre-wash, two-bucket method, mild clay-bar, hand-applied wax. Tyre dressing on the house.</p>
+        <span class="inline-flex items-center gap-1 font-h text-[0.72rem] font-bold tracking-[0.08em] uppercase text-gold">â‚¹799 / visit â†’</span>
+      </a>
+    </div>
+
+    <div class="rv">
+      <div class="mt-10 text-center">
+        <a href="tel:+919962677030" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md font-h font-bold text-[0.7rem] tracking-[0.1em] uppercase border border-gold/35 text-gold hover:bg-gold/5 hover:-translate-y-px transition-all">
+          Talk to a Detailer
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why us -->
+<section id="why" class="py-24 bg-card border-y border-line max-[640px]:py-14">
+  <div class="max-w-[1200px] mx-auto px-8 max-[640px]:px-4 grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-5 rv">
+      <p class="font-h text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-gold mb-4">Why Maria Cars</p>
+      <h2 class="font-h font-black tracking-[-0.03em] leading-[1.05] text-fg text-[clamp(2rem,4vw,3rem)] mb-6">
+        Same hands, same standards, every car.
+      </h2>
+      <p class="text-mute text-[0.95rem] leading-[1.85]">
+        Most studios farm out the hard parts. We don't. The painter who started the job is the one who finishes it â€”
+        because that's how the finish stays consistent under sunlight.
+      </p>
+    </div>
+    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-px bg-line border border-line">
+      <div class="bg-card hover:bg-float transition p-8 rv d1">
+        <div class="font-h text-4xl font-black text-gold/30 mb-3">01</div>
+        <h3 class="font-h text-lg font-extrabold mb-2 text-fg">Photo updates, every step</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7]">Before, during, after â€” straight to your WhatsApp. No surprises when you pick up.</p>
+      </div>
+      <div class="bg-card hover:bg-float transition p-8 rv d2">
+        <div class="font-h text-4xl font-black text-gold/30 mb-3">02</div>
+        <h3 class="font-h text-lg font-extrabold mb-2 text-fg">Flat panel pricing</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7]">â‚¹2,799 per panel for dent and paint work. What we quote is what you pay.</p>
+      </div>
+      <div class="bg-card hover:bg-float transition p-8 rv d1">
+        <div class="font-h text-4xl font-black text-gold/30 mb-3">03</div>
+        <h3 class="font-h text-lg font-extrabold mb-2 text-fg">Dust-controlled paint booth</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7]">Filtered air, IR baking, fish-eye-free finish. Even better than factory in some panels.</p>
+      </div>
+      <div class="bg-card hover:bg-float transition p-8 rv d2">
+        <div class="font-h text-4xl font-black text-gold/30 mb-3">04</div>
+        <h3 class="font-h text-lg font-extrabold mb-2 text-fg">Cashless insurance claims</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7]">Network garage for HDFC Ergo, Bajaj, ICICI Lombard, Reliance General and more.</p>
+      </div>
+      <div class="bg-card hover:bg-float transition p-8 rv d1">
+        <div class="font-h text-4xl font-black text-gold/30 mb-3">05</div>
+        <h3 class="font-h text-lg font-extrabold mb-2 text-fg">Free pickup &amp; drop</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7]">Within 8 km of Guindy. We come for the car so you don't lose half a day.</p>
+      </div>
+      <div class="bg-card hover:bg-float transition p-8 rv d2">
+        <div class="font-h text-4xl font-black text-gold/30 mb-3">06</div>
+        <h3 class="font-h text-lg font-extrabold mb-2 text-fg">Multi-brand experience</h3>
+        <p class="text-[0.85rem] text-mute leading-[1.7]">Maruti to Mercedes, Royal Enfield to Range Rover. We've finished them all.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="py-24 g-tex max-[640px]:py-14">
+  <div class="max-w-[1200px] mx-auto px-8 max-[640px]:px-4">
+    <div class="flex flex-wrap items-end justify-between gap-6 rv">
+      <div>
+        <p class="font-h text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-gold mb-4">Recent Work</p>
+        <h2 class="font-h font-black tracking-[-0.03em] leading-[1.05] text-fg text-[clamp(2rem,4vw,3rem)] max-w-xl">Last 30 days, off our floor.</h2>
+      </div>
+      <p class="text-mute text-[0.92rem] leading-[1.8] max-w-sm">Every car is photographed before it leaves the bay. Tap any tile to call us about a similar job.</p>
+    </div>
+
+    <div class="gallery-grid mt-12">
+      <a href="tel:+919962677030" class="group relative overflow-hidden border border-line">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1605559911160-a3d95d213904?auto=format&fit=crop&w=1200&q=80" alt="Ceramic-coated black sedan" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent"></div>
+        <span class="absolute bottom-3 left-3 font-h text-[0.62rem] font-bold tracking-[0.14em] uppercase text-goldb">Ceramic Â· Skoda Slavia</span>
+      </a>
+      <a href="tel:+919962677030" class="group relative overflow-hidden border border-line">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=900&q=80" alt="Polished red car" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent"></div>
+        <span class="absolute bottom-3 left-3 font-h text-[0.62rem] font-bold tracking-[0.14em] uppercase text-goldb">Paint correction</span>
+      </a>
+      <a href="tel:+919962677030" class="group relative overflow-hidden border border-line">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80" alt="Interior detailing" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent"></div>
+        <span class="absolute bottom-3 left-3 font-h text-[0.62rem] font-bold tracking-[0.14em] uppercase text-goldb">Interior Â· Innova</span>
+      </a>
+      <a href="tel:+919962677030" class="group relative overflow-hidden border border-line">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="Buffing" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent"></div>
+        <span class="absolute bottom-3 left-3 font-h text-[0.62rem] font-bold tracking-[0.14em] uppercase text-goldb">Buff &amp; polish</span>
+      </a>
+      <a href="tel:+919962677030" class="group relative overflow-hidden border border-line">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Sports car" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent"></div>
+        <span class="absolute bottom-3 left-3 font-h text-[0.62rem] font-bold tracking-[0.14em] uppercase text-goldb">Full repaint</span>
+      </a>
+      <a href="tel:+919962677030" class="group relative overflow-hidden border border-line">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=900&q=80" alt="Foam wash" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent"></div>
+        <span class="absolute bottom-3 left-3 font-h text-[0.62rem] font-bold tracking-[0.14em] uppercase text-goldb">Premium foam wash</span>
+      </a>
+      <a href="tel:+919962677030" class="group relative overflow-hidden border border-line">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=900&q=80" alt="Wrapped car" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent"></div>
+        <span class="absolute bottom-3 left-3 font-h text-[0.62rem] font-bold tracking-[0.14em] uppercase text-goldb">Matte wrap Â· BMW 3</span>
+      </a>
+      <a href="tel:+919962677030" class="group relative overflow-hidden border border-line">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1486496146582-9ffcd0b2b2b7?auto=format&fit=crop&w=900&q=80" alt="Engine bay detail" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent"></div>
+        <span class="absolute bottom-3 left-3 font-h text-[0.62rem] font-bold tracking-[0.14em] uppercase text-goldb">Engine bay clean</span>
+      </a>
+      <a href="tel:+919962677030" class="group relative overflow-hidden border border-line">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=900&q=80" alt="Suv detail" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent"></div>
+        <span class="absolute bottom-3 left-3 font-h text-[0.62rem] font-bold tracking-[0.14em] uppercase text-goldb">SUV Â· ceramic + PPF</span>
+      </a>
+      <a href="tel:+919962677030" class="group relative overflow-hidden border border-line">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1600&q=80" alt="Vintage" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent"></div>
+        <span class="absolute bottom-3 left-3 font-h text-[0.62rem] font-bold tracking-[0.14em] uppercase text-goldb">Restoration Â· Contessa 1992</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="py-24 bg-card border-y border-line max-[640px]:py-14">
+  <div class="max-w-[1200px] mx-auto px-8 max-[640px]:px-4">
+    <div class="rv">
+      <p class="font-h text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-gold mb-4">From the bay book</p>
+    </div>
+    <div class="rv d1">
+      <h2 class="font-h font-black tracking-[-0.03em] leading-[1.05] text-fg text-[clamp(2rem,4vw,3rem)] mb-12">
+        "Saved me from a â‚¹40k dealership quote."
+      </h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-px bg-line border border-line">
+      <figure class="bg-card hover:bg-float transition p-8">
+        <div class="flex text-goldb mb-4 tracking-[0.1em]">â˜…â˜…â˜…â˜…â˜…</div>
+        <blockquote class="font-h text-lg text-fg leading-snug mb-6">"Brought in a beat-up Swift, took home what looked like a CSD. Vinoth bhai sent me a photo every 3 hours."</blockquote>
+        <figcaption class="flex items-center gap-3 pt-5 border-t border-line">
+          <span class="w-10 h-10 rounded-full bg-gold text-bg grid place-items-center font-h font-black">A</span>
+          <div>
+            <p class="font-h text-sm font-bold text-fg">Arjun Subramanian</p>
+            <p class="text-xs text-mute">Saidapet Â· Full body paint</p>
+          </div>
+        </figcaption>
+      </figure>
+      <figure class="bg-card hover:bg-float transition p-8">
+        <div class="flex text-goldb mb-4 tracking-[0.1em]">â˜…â˜…â˜…â˜…â˜…</div>
+        <blockquote class="font-h text-lg text-fg leading-snug mb-6">"Got a 9H coating done on my XUV700. 6 months later it still beads water like day one. Honest pricing."</blockquote>
+        <figcaption class="flex items-center gap-3 pt-5 border-t border-line">
+          <span class="w-10 h-10 rounded-full bg-fg/10 text-goldb grid place-items-center font-h font-black">M</span>
+          <div>
+            <p class="font-h text-sm font-bold text-fg">Meera Krishnan</p>
+            <p class="text-xs text-mute">Velachery Â· Ceramic coating</p>
+          </div>
+        </figcaption>
+      </figure>
+      <figure class="bg-card hover:bg-float transition p-8">
+        <div class="flex text-goldb mb-4 tracking-[0.1em]">â˜…â˜…â˜…â˜…â˜…</div>
+        <blockquote class="font-h text-lg text-fg leading-snug mb-6">"They turned down a job they couldn't do well and referred me elsewhere. That earned my next 3 cars."</blockquote>
+        <figcaption class="flex items-center gap-3 pt-5 border-t border-line">
+          <span class="w-10 h-10 rounded-full bg-fg/10 text-goldb grid place-items-center font-h font-black">R</span>
+          <div>
+            <p class="font-h text-sm font-bold text-fg">Ramesh Iyer</p>
+            <p class="text-xs text-mute">Adambakkam Â· Insurance claim</p>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / Visit -->
+<section id="visit" class="py-24 relative overflow-hidden noise g-tex max-[640px]:py-14">
+  <div class="absolute -top-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-gold/10 blur-3xl"></div>
+  <div class="absolute -bottom-32 -left-32 w-[28rem] h-[28rem] rounded-full bg-gold/5 blur-3xl"></div>
+  <div class="relative max-w-[1200px] mx-auto px-8 max-[640px]:px-4 grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-5 rv">
+      <p class="font-h text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-gold mb-4">Visit the Studio</p>
+      <h2 class="font-h font-black tracking-[-0.03em] leading-[1.0] text-fg text-[clamp(2rem,4.5vw,3.2rem)] mb-7">
+        4th Street,<br/>Narasingapuram,<br/>Guindy <span class="stroke-gold">â€” 600032</span>.
+      </h2>
+      <div class="space-y-5 text-fg/85 text-[0.95rem]">
+        <div class="flex items-start gap-4">
+          <span class="mt-0.5 w-10 h-10 rounded-[3px] bg-gold/10 text-gold grid place-items-center border border-gold/30">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <p class="font-h text-[0.6rem] tracking-[0.16em] uppercase text-mute mb-1">Address</p>
+            <p>No. 21/70, 4th Street, Narasingapuram,<br/>Maduvinkarai, Guindy, Chennai â€” 600 032<br/><span class="text-mute text-sm">Near Guindy Race Course</span></p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="mt-0.5 w-10 h-10 rounded-[3px] bg-gold/10 text-gold grid place-items-center border border-gold/30">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          </span>
+          <div>
+            <p class="font-h text-[0.6rem] tracking-[0.16em] uppercase text-mute mb-1">Phone</p>
+            <a href="tel:+919962677030" class="font-h font-bold text-fg hover:text-goldb">+91 99626 77030</a>
+            <p class="text-mute text-sm">Ask for Vinoth Â· WhatsApp friendly</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="mt-0.5 w-10 h-10 rounded-[3px] bg-gold/10 text-gold grid place-items-center border border-gold/30">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <div>
+            <p class="font-h text-[0.6rem] tracking-[0.16em] uppercase text-mute mb-1">Hours</p>
+            <p>Mon â€“ Sat &nbsp; 9:00 AM â€“ 8:00 PM<br/>Sunday &nbsp;&nbsp; 9:00 AM â€“ 4:00 PM</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="tel:+919962677030" class="inline-flex items-center gap-2 px-7 py-3.5 font-h text-[0.78rem] font-bold tracking-[0.1em] uppercase bg-gold hover:bg-goldb text-bg rounded-[3px] hover:-translate-y-0.5 transition">
+          Call Now
+        </a>
+        <a href="https://wa.me/919962677030?text=Hi%20Maria%20Cars%2C%20I%27d%20like%20to%20book%20a%20detailing%20appointment." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-7 py-3.5 font-h text-[0.78rem] font-bold tracking-[0.1em] uppercase bg-[#25d366]/10 text-[#25d366] border border-[#25d366]/40 hover:bg-[#25d366]/20 rounded-[3px] transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="lg:col-span-7 rv d2 map-dark">
+      <div class="aspect-[4/3] lg:aspect-auto lg:h-full border border-line bg-card overflow-hidden">
+        <iframe src="https://www.google.com/maps?q=21%2F70%204th%20Street%20Narasingapuram%20Maduvinkarai%20Guindy%20Chennai%20600032&output=embed"
+                width="100%" height="100%" style="border:0; min-height: 460px;" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade" title="Maria Cars location"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="relative border-t border-gold/20 py-10 max-[640px]:py-6" style="background: radial-gradient(ellipse 60% 60% at 50% 100%, rgba(212,160,23,0.05) 0%, transparent 70%)">
+  <div class="max-w-[1200px] mx-auto px-8 max-[640px]:px-5">
+    <div class="flex items-center justify-between gap-6 max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-5">
+      <div class="flex items-center gap-3">
+        <span class="grid place-items-center w-9 h-9 rounded-[3px] bg-gold text-bg font-h font-black text-lg">M</span>
+        <div>
+          <p class="font-h font-extrabold tracking-tight text-fg text-[1.0rem]">MARIA CARS<span class="text-gold">.</span></p>
+          <p class="text-[0.72rem] text-mute font-h tracking-[0.1em] uppercase">Detailing &amp; Body Studio Â· Guindy</p>
+        </div>
+      </div>
+      <ul class="flex flex-wrap items-center gap-x-7 gap-y-2">
+        <li><a href="#services" class="text-[0.85rem] text-mute hover:text-fg transition">Services</a></li>
+        <li><a href="#gallery" class="text-[0.85rem] text-mute hover:text-fg transition">Work</a></li>
+        <li><a href="#reviews" class="text-[0.85rem] text-mute hover:text-fg transition">Reviews</a></li>
+        <li><a href="#visit" class="text-[0.85rem] text-mute hover:text-fg transition">Visit</a></li>
+      </ul>
+    </div>
+    <div class="mt-6 pt-5 border-t border-line flex items-center justify-between gap-6 max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-3">
+      <p class="text-[0.78rem] text-mute">Â© <span id="year"></span> Maria Cars, Guindy. All rights reserved.</p>
+      <p class="text-[0.78rem] text-mute">Built with grit in Chennai.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/919962677030?text=Hi%20Maria%20Cars%2C%20I%27d%20like%20to%20book%20a%20detailing%20appointment." target="_blank" rel="noopener"
+   class="fixed bottom-5 right-5 z-50 grid place-items-center w-14 h-14 rounded-full bg-[#25d366] text-white shadow-[0_10px_30px_-10px_rgba(37,211,102,0.6)] hover:scale-105 transition"
+   aria-label="WhatsApp Maria Cars">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
